@@ -10,6 +10,7 @@ export const initialProducts: Product[] = [
   { id: '1', name: 'Ergonomic Chair', sku: 'FURN-001', price: 250, stock: 45, category: 'Furniture' },
   { id: '2', name: 'Standing Desk', sku: 'FURN-002', price: 450, stock: 12, category: 'Furniture' },
   { id: '3', name: 'Mechanical Keyboard', sku: 'TECH-001', price: 120, stock: 85, category: 'Electronics' },
+  { id: '4', name: 'Monitor Arm', sku: 'TECH-002', price: 85, stock: 4, category: 'Electronics' },
 ];
 
 export const initialInvoices: Invoice[] = [

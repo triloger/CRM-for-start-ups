@@ -1,10 +1,13 @@
 import React, { useState } from 'react';
 import { useAppContext } from '../context/AppContext';
-import { Plus, Search, Mail, Phone, MoreVertical } from 'lucide-react';
+import { Plus, Search, Mail, Phone, MoreVertical, X, Building, Calendar, Tag } from 'lucide-react';
+import { motion, AnimatePresence } from 'motion/react';
+import { Customer } from '../types';
 
 export function CRM() {
   const { customers } = useAppContext();
   const [searchTerm, setSearchTerm] = useState('');
+  const [selectedCustomer, setSelectedCustomer] = useState<Customer | null>(null);
 
   const filteredCustomers = customers.filter(c => 
     c.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -58,7 +61,12 @@ export function CRM() {
                         {customer.name.charAt(0)}
                       </div>
                       <div>
-                        <p className="font-medium text-slate-900">{customer.name}</p>
+                        <button 
+                          onClick={() => setSelectedCustomer(customer)}
+                          className="font-medium text-slate-900 hover:text-indigo-600 transition-colors text-left"
+                        >
+                          {customer.name}
+                        </button>
                         <p className="text-sm text-slate-500">{customer.email}</p>
                       </div>
                     </div>
@@ -95,6 +103,103 @@ export function CRM() {
           )}
         </div>
       </div>
+
+      <AnimatePresence>
+        {selectedCustomer && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setSelectedCustomer(null)}
+              className="absolute inset-0 bg-slate-900/20 backdrop-blur-sm"
+            />
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 10 }}
+              className="relative w-full max-w-md bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden"
+            >
+              <div className="p-6 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+                <h3 className="text-lg font-semibold text-slate-900">Customer Details</h3>
+                <button 
+                  onClick={() => setSelectedCustomer(null)}
+                  className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition-colors"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+              
+              <div className="p-6 space-y-6">
+                <div className="flex items-center gap-4">
+                  <div className="w-16 h-16 rounded-2xl bg-indigo-100 flex items-center justify-center text-indigo-600 font-bold text-2xl">
+                    {selectedCustomer.name.charAt(0)}
+                  </div>
+                  <div>
+                    <h4 className="text-xl font-bold text-slate-900">{selectedCustomer.name}</h4>
+                    <div className="flex items-center gap-2 mt-1">
+                      <Mail className="w-4 h-4 text-slate-400" />
+                      <a href={`mailto:${selectedCustomer.email}`} className="text-sm text-indigo-600 hover:underline">
+                        {selectedCustomer.email}
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="grid gap-4">
+                  <div className="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+                    <div className="w-10 h-10 rounded-lg bg-white shadow-sm flex items-center justify-center text-slate-500">
+                      <Building className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-medium text-slate-500 uppercase tracking-wider">Company</p>
+                      <p className="font-medium text-slate-900">{selectedCustomer.company}</p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+                    <div className="w-10 h-10 rounded-lg bg-white shadow-sm flex items-center justify-center text-slate-500">
+                      <Tag className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-medium text-slate-500 uppercase tracking-wider">Status</p>
+                      <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium mt-0.5 ${
+                        selectedCustomer.status === 'Active' ? 'bg-emerald-100 text-emerald-700' :
+                        selectedCustomer.status === 'Lead' ? 'bg-blue-100 text-blue-700' :
+                        'bg-slate-100 text-slate-700'
+                      }`}>
+                        {selectedCustomer.status}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+                    <div className="w-10 h-10 rounded-lg bg-white shadow-sm flex items-center justify-center text-slate-500">
+                      <Calendar className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-medium text-slate-500 uppercase tracking-wider">Last Contact</p>
+                      <p className="font-medium text-slate-900">{selectedCustomer.lastContact}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="p-4 border-t border-slate-100 bg-slate-50/50 flex justify-end gap-3">
+                <button 
+                  onClick={() => setSelectedCustomer(null)}
+                  className="px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors"
+                >
+                  Close
+                </button>
+                <button className="px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors">
+                  Edit Customer
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

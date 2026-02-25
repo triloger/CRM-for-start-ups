@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useAppContext } from '../context/AppContext';
-import { Plus, Search, AlertTriangle } from 'lucide-react';
+import { Plus, Search, AlertTriangle, AlertOctagon } from 'lucide-react';
 
 export function Inventory() {
   const { products } = useAppContext();
@@ -58,10 +58,21 @@ export function Inventory() {
                   <td className="px-6 py-4 text-right font-medium text-slate-900">${product.price.toFixed(2)}</td>
                   <td className="px-6 py-4 text-right">
                     <div className="flex items-center justify-end gap-2">
-                      {product.stock < 20 && <AlertTriangle className="w-4 h-4 text-amber-500" />}
-                      <span className={`font-medium ${product.stock < 20 ? 'text-amber-600' : 'text-slate-900'}`}>
-                        {product.stock}
-                      </span>
+                      {product.stock < 10 ? (
+                        <div className="flex items-center gap-1.5 bg-rose-100 text-rose-700 px-2.5 py-1 rounded-full text-xs font-bold">
+                          <AlertOctagon className="w-3.5 h-3.5" />
+                          {product.stock} Left
+                        </div>
+                      ) : product.stock < 20 ? (
+                        <div className="flex items-center gap-1.5 text-amber-600 font-medium">
+                          <AlertTriangle className="w-4 h-4" />
+                          {product.stock}
+                        </div>
+                      ) : (
+                        <span className="font-medium text-slate-900">
+                          {product.stock}
+                        </span>
+                      )}
                     </div>
                   </td>
                 </tr>

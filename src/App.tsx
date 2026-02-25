@@ -7,6 +7,7 @@ import React, { useState } from 'react';
 import { AppProvider } from './context/AppContext';
 import { Sidebar, Tab } from './components/Sidebar';
 import { Dashboard } from './components/Dashboard';
+import { Sales } from './components/Sales';
 import { CRM } from './components/CRM';
 import { Inventory } from './components/Inventory';
 import { Invoicing } from './components/Invoicing';
@@ -31,6 +32,7 @@ function AppContent() {
               transition={{ duration: 0.2 }}
             >
               {activeTab === 'dashboard' && <Dashboard />}
+              {activeTab === 'sales' && <Sales />}
               {activeTab === 'crm' && <CRM />}
               {activeTab === 'inventory' && <Inventory />}
               {activeTab === 'invoicing' && <Invoicing />}

@@ -1,8 +1,8 @@
 import React from 'react';
-import { LayoutDashboard, Users, Package, FileText, ShoppingCart, Settings } from 'lucide-react';
+import { LayoutDashboard, Users, Package, FileText, ShoppingCart, Settings, TrendingUp } from 'lucide-react';
 import { cn } from '../lib/utils';
 
-export type Tab = 'dashboard' | 'crm' | 'inventory' | 'invoicing' | 'purchasing';
+export type Tab = 'dashboard' | 'crm' | 'inventory' | 'invoicing' | 'purchasing' | 'sales';
 
 interface SidebarProps {
   activeTab: Tab;
@@ -12,6 +12,7 @@ interface SidebarProps {
 export function Sidebar({ activeTab, setActiveTab }: SidebarProps) {
   const navItems = [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
+    { id: 'sales', label: 'Sales Reports', icon: TrendingUp },
     { id: 'crm', label: 'CRM', icon: Users },
     { id: 'inventory', label: 'Inventory', icon: Package },
     { id: 'invoicing', label: 'Invoicing', icon: FileText },
