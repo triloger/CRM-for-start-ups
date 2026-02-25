@@ -1,0 +1,5 @@
+{
+  "name": "Startup CRM & Accounting",
+  "description": "A web-based CRM for small start-ups with Inventory, Invoicing, and Purchasing modules.",
+  "requestFramePermissions": []
+}
